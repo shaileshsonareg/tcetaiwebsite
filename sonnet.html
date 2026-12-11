@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alex Rivera — Web Developer</title>
+<meta name="description" content="Portfolio of Alex Rivera, a web developer building fast, accessible interfaces.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #eaf0f4;
+    --surface: #f7fafc;
+    --ink: #13233a;
+    --muted: #51627a;
+    --line: #c5d1dc;
+    --accent: #f2a413;
+    --accent-ink: #13233a;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    color-scheme: light;
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1b2d;
+    --surface: #16263d;
+    --ink: #eaf0f4;
+    --muted: #9fb0c6;
+    --line: #2b3f5c;
+    --accent: #f2a413;
+    --accent-ink: #13233a;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 400 1.0625rem/1.65 var(--body);
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .wrap { width: min(72rem, 100% - 3rem); margin-inline: auto; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 4rem; gap: 1rem; }
+  .logo { font: 800 1.25rem var(--display); text-decoration: none; letter-spacing: -0.02em; }
+  nav { display: flex; align-items: center; gap: 1.5rem; }
+  nav a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  nav a:hover { color: var(--ink); }
+  .theme-btn {
+    background: none; border: 1px solid var(--line); color: var(--ink);
+    width: 2.5rem; height: 2.5rem; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+  }
+  .theme-btn:hover { border-color: var(--ink); }
+
+  /* Hero */
+  .hero { padding: clamp(4rem, 12vw, 9rem) 0 clamp(3rem, 8vw, 6rem); }
+  .hero h1 {
+    font: 800 clamp(2.75rem, 9.5vw, 8rem)/0.95 var(--display);
+    letter-spacing: -0.045em;
+    max-width: 14ch;
+  }
+  .hero h1 mark {
+    background: var(--accent); color: var(--accent-ink);
+    padding: 0 0.12em; border-radius: 0.12em;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
+  }
+  .hero p { max-width: 38rem; margin-top: 2rem; font-size: 1.25rem; color: var(--muted); }
+  .status {
+    display: inline-flex; align-items: center; gap: 0.6rem; margin-top: 2rem;
+    padding: 0.4rem 0.9rem; border: 1px solid var(--line); border-radius: 99px;
+    background: var(--surface); font-size: 0.95rem;
+  }
+  .dot { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #2fa66a; }
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
+  .btn {
+    display: inline-block; padding: 0.8rem 1.4rem; border-radius: 0.5rem;
+    font: 500 1rem var(--body); text-decoration: none; cursor: pointer;
+    border: 2px solid var(--ink); background: var(--ink); color: var(--bg);
+  }
+  .btn:hover { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+  /* Sections */
+  section { padding: clamp(3rem, 7vw, 5.5rem) 0; border-top: 1px solid var(--line); }
+  h2 { font: 800 clamp(1.9rem, 4vw, 2.75rem)/1.1 var(--display); letter-spacing: -0.03em; margin-bottom: 2rem; }
+
+  /* Work */
+  .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+  .filters button {
+    font: 500 0.95rem var(--body); padding: 0.4rem 1rem; border-radius: 99px; cursor: pointer;
+    border: 1px solid var(--line); background: transparent; color: var(--ink);
+  }
+  .filters button:hover { border-color: var(--ink); }
+  .filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .projects { list-style: none; border-top: 1px solid var(--line); }
+  .project { border-bottom: 1px solid var(--line); }
+  .project[hidden] { display: none; }
+  .project-head {
+    width: 100%; display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 1rem; align-items: baseline;
+    padding: 1.5rem 0.25rem; background: none; border: 0; color: inherit; text-align: left; cursor: pointer;
+    font: inherit;
+  }
+  .project-head:hover .p-title { color: var(--muted); }
+  .p-year { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .p-title { font: 800 clamp(1.4rem, 3vw, 2rem)/1.2 var(--display); letter-spacing: -0.02em; transition: color .15s; }
+  .p-icon { font-size: 1.5rem; transition: transform .2s; }
+  .project-head[aria-expanded="true"] .p-icon { transform: rotate(45deg); }
+  .project-body { display: none; padding: 0 0.25rem 2rem 5.5rem; max-width: 48rem; }
+  .project-head[aria-expanded="true"] + .project-body { display: block; }
+  .project-body p { color: var(--muted); }
+  .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+  .tags li { font-size: 0.9rem; padding: 0.15rem 0.7rem; background: var(--surface); border: 1px solid var(--line); border-radius: 0.3rem; }
+  .links { display: flex; gap: 1.25rem; }
+  .links a { font-weight: 500; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: var(--accent); }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+  .about p + p { margin-top: 1rem; }
+  .about p { color: var(--muted); max-width: 34rem; }
+  .skills h3 { font: 800 1.1rem var(--display); margin-bottom: 0.75rem; }
+  .skills dl { display: grid; gap: 1.25rem; }
+  .skills dt { font-weight: 500; }
+  .skills dd { color: var(--muted); }
+
+  /* Contact */
+  .contact { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 6vw, 5rem); }
+  .contact > p { color: var(--muted); max-width: 28rem; }
+  form { display: grid; gap: 1.1rem; }
+  label { display: grid; gap: 0.35rem; font-weight: 500; }
+  input, textarea {
+    font: 400 1rem var(--body); color: var(--ink); background: var(--surface);
+    border: 1px solid var(--line); border-radius: 0.5rem; padding: 0.7rem 0.9rem; width: 100%;
+  }
+  textarea { min-height: 8rem; resize: vertical; }
+  input:focus, textarea:focus { outline: 3px solid var(--accent); outline-offset: 0; border-color: var(--ink); }
+  .form-msg { min-height: 1.5rem; font-weight: 500; }
+  .form-msg.error { color: #c0392b; }
+  :root[data-theme="dark"] .form-msg.error { color: #ff8a7a; }
+
+  footer { border-top: 1px solid var(--line); padding: 2rem 0; color: var(--muted); font-size: 0.95rem; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+  footer ul { list-style: none; display: flex; gap: 1.25rem; }
+
+  @media (max-width: 760px) {
+    nav a:not(.theme-btn) { display: none; }
+    .about, .contact { grid-template-columns: 1fr; }
+    .project-head { grid-template-columns: 1fr auto; }
+    .p-year { grid-column: 1 / -1; }
+    .project-body { padding-left: 0.25rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top">Alex Rivera</a>
+    <nav aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" id="themeBtn" aria-label="Switch to dark theme" title="Toggle theme">☾</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap hero">
+    <h1>I build web apps that feel <mark>fast</mark> and clear.</h1>
+    <p>I'm Alex, a front-end developer who turns messy ideas into accessible, quick-loading interfaces. I work with small teams and solo founders.</p>
+    <div class="status"><span class="dot" aria-hidden="true"></span> Available for freelance work from January</div>
+    <div class="actions">
+      <a class="btn" href="#work">See my work</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <h2>Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter projects">
+        <button aria-pressed="true" data-filter="all">All</button>
+        <button aria-pressed="false" data-filter="web">Web apps</button>
+        <button aria-pressed="false" data-filter="site">Websites</button>
+        <button aria-pressed="false" data-filter="tool">Tools</button>
+      </div>
+      <ul class="projects" id="projects">
+        <!-- TODO: replace these sample projects with your own -->
+        <li class="project" data-cat="web">
+          <button class="project-head" aria-expanded="false">
+            <span class="p-year">2026</span><span class="p-title">Ledgerly</span><span class="p-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="project-body">
+            <p>A budgeting dashboard for freelancers. Reads CSV exports from banks and shows where the month's money went. Cut the average report load time from 4s to under 1s.</p>
+            <ul class="tags"><li>JavaScript</li><li>Chart.js</li><li>Node.js</li></ul>
+            <div class="links"><a href="#">Live site</a><a href="#">Source code</a></div>
+          </div>
+        </li>
+        <li class="project" data-cat="site">
+          <button class="project-head" aria-expanded="false">
+            <span class="p-year">2025</span><span class="p-title">Harbour Coffee</span><span class="p-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="project-body">
+            <p>Marketing site and online menu for a local roastery. Scores 100 on Lighthouse accessibility and works fully offline after the first visit.</p>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>Service Worker</li></ul>
+            <div class="links"><a href="#">Live site</a></div>
+          </div>
+        </li>
+        <li class="project" data-cat="tool">
+          <button class="project-head" aria-expanded="false">
+            <span class="p-year">2025</span><span class="p-title">Palette Pull</span><span class="p-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="project-body">
+            <p>A browser tool that extracts a colour palette from any image and checks each pair for contrast. Used by about 3,000 designers a month.</p>
+            <ul class="tags"><li>JavaScript</li><li>Canvas API</li></ul>
+            <div class="links"><a href="#">Try it</a><a href="#">Source code</a></div>
+          </div>
+        </li>
+        <li class="project" data-cat="web">
+          <button class="project-head" aria-expanded="false">
+            <span class="p-year">2024</span><span class="p-title">Trailhead</span><span class="p-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="project-body">
+            <p>A hiking log where people save routes, notes and photos. Built the map view, offline sync and the sign-in flow.</p>
+            <ul class="tags"><li>React</li><li>Leaflet</li><li>IndexedDB</li></ul>
+            <div class="links"><a href="#">Live site</a></div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <h2>About me</h2>
+        <p>I've spent six years building for the web, first at an agency and now independently. I care about the basics: semantic markup, readable type, and pages that work on a slow phone.</p>
+        <p>Outside of code, I hike, repair old film cameras and read too much about typography.</p>
+      </div>
+      <div class="skills">
+        <h3>What I work with</h3>
+        <dl>
+          <div><dt>Front end</dt><dd>HTML, CSS, JavaScript, TypeScript, React</dd></div>
+          <div><dt>Back end</dt><dd>Node.js, Express, PostgreSQL</dd></div>
+          <div><dt>Quality</dt><dd>Accessibility audits, performance tuning, testing</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap contact">
+      <div>
+        <h2>Let's work together</h2>
+        <p>Tell me about your project and timeline. I reply within two working days.</p>
+      </div>
+      <form id="form" novalidate>
+        <label>Name <input type="text" name="name" autocomplete="name" required></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required></label>
+        <label>Message <textarea name="message" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-msg" id="formMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year"></span> Alex Rivera</span>
+    <ul>
+      <li><a href="#">GitHub</a></li>
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+  // Theme: follows system setting, remembers choice when storage is available
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('themeBtn');
+  function setTheme(t) {
+    root.dataset.theme = t;
+    themeBtn.textContent = t === 'dark' ? '☀' : '☾';
+    themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  let saved = null;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  themeBtn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Project rows expand and collapse
+  document.querySelectorAll('.project-head').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.setAttribute('aria-expanded', btn.getAttribute('aria-expanded') !== 'true');
+    });
+  });
+
+  // Project filters
+  const filterBtns = document.querySelectorAll('.filters button');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.setAttribute('aria-pressed', b === btn));
+      const f = btn.dataset.filter;
+      document.querySelectorAll('.project').forEach(p => {
+        p.hidden = !(f === 'all' || p.dataset.cat === f);
+      });
+    });
+  });
+
+  // Contact form: validates, then opens the visitor's email app.
+  // Replace hello@example.com, or connect a service such as Formspree.
+  const form = document.getElementById('form');
+  const msg = document.getElementById('formMsg');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const d = new FormData(form);
+    const name = d.get('name').trim(), email = d.get('email').trim(), text = d.get('message').trim();
+    msg.className = 'form-msg';
+    if (!name || !text) { msg.textContent = 'Enter your name and a message.'; msg.classList.add('error'); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.textContent = 'Enter a valid email address.'; msg.classList.add('error'); return; }
+    const subject = encodeURIComponent('Portfolio enquiry from ' + name);
+    const body = encodeURIComponent(text + '\n\n' + name + '\n' + email);
+    window.location.href = 'mailto:hello@example.com?subject=' + subject + '&body=' + body;
+    msg.textContent = 'Opening your email app…';
+    form.reset();
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
