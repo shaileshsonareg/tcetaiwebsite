@@ -1,0 +1,30 @@
+<html>
+<style>
+    body {
+
+        color: blueviolet;
+    }
+</style>
+
+<body>
+    <h1>Find Square of a number</h1>
+
+    <label for="num">Number</label>
+
+    <input type="text" id="num" value="5">
+
+    <button onclick="getSqr()">Get Square</button>
+
+    <div id="result"></div>
+
+</body>
+<script>
+    function getSqr() {
+        var x = document.getElementById("num").value
+        output = `Square of ${x} is ${x * x}`
+        // alert(output)
+        document.getElementById("result").innerHTML = output;
+    }
+</script>
+
+</html>
